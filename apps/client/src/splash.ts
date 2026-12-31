@@ -1,6 +1,6 @@
 import { cells } from './glyphs.ts';
 import type { Scene3D } from './intro3d.ts';
-import { CREATORS } from './name.ts';
+import { CREATOR, HELPER } from './name.ts';
 import { DEMO_KITS, extra, sprite, SPRITE_H } from './sprites.ts';
 
 /**
@@ -30,11 +30,8 @@ export function playSplash(canvas: HTMLCanvasElement, canvas3d: HTMLCanvasElemen
     const scale = Math.max(1, Math.min(innerWidth / 200, innerHeight / 130));
     w = canvas.width = Math.ceil(innerWidth / scale); h = canvas.height = Math.ceil(innerHeight / scale);
     g.imageSmoothingEnabled = false;
-    const big = w >= 270 ? 3 : 2, mid = Math.round(h * 0.42);
-    // One line when it fits, otherwise the names stack.
-    const wide = 14 * 6 * big < w - 16;
-    dots = [...letters('CREATED BY', w / 2, mid - 24, 1, false), ...(wide ? letters(`${CREATORS[0]} and ${CREATORS[1]}`, w / 2, mid - 6, big, true)
-      : [...letters(CREATORS[0], w / 2, mid - 8, 3, true), ...letters('AND', w / 2, mid + 19, 1, false), ...letters(CREATORS[1], w / 2, mid + 32, 3, true)])];
+    const mid = Math.round(h * 0.42);
+    dots = [...letters('CREATED BY', w / 2, mid - 24, 1, false), ...letters(CREATOR, w / 2, mid - 8, 3, true), ...letters(`with help from ${HELPER}`, w / 2, mid + 22, 1, false)];
     stars = Array.from({ length: 40 }, () => [Math.random() * w, Math.random() * h * 0.55, Math.random() * 6]);
   };
   size();

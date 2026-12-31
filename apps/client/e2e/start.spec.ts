@@ -18,7 +18,7 @@ const endMatch = async (page: Page, score: [number, number]) => {
 test('credits play, then login, how to play, pick a team, home', async ({ page }, info) => {
   const errors = errorsOn(page);
   await page.goto('/');
-  await expect(page.getByRole('img', { name: 'Created by Sean and Devin' })).toBeVisible();
+  await expect(page.getByRole('img', { name: 'Created by Devin with help from Sean' })).toBeVisible();
   for (let i = 1; i <= 6; i++) { await page.waitForTimeout(850); await page.screenshot({ path: info.outputPath(`splash${i}.png`) }); }
   const name = page.getByLabel('Player name');
   await expect(name).toBeFocused({ timeout: 9000 });

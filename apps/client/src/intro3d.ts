@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { cells } from './glyphs.ts';
-import { CREATORS } from './name.ts';
+import { CREATOR, HELPER } from './name.ts';
 
 /**
  * The opening scene in 3D: a camera down in the grass follows three players passing up the pitch, a cross is met
@@ -213,10 +213,10 @@ export function createScene(canvas: HTMLCanvasElement): Scene3D {
   const wall = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshLambertMaterial({ emissive: 0x3a2a00 }), MAX);
   wall.castShadow = true; wall.frustumCulled = false; scene.add(wall);
   function buildWall(narrow: boolean) {
-    const [first, second] = CREATORS, small = narrow ? 0.045 : 0.052, big = narrow ? 0.082 : 0.086;
+    const small = narrow ? 0.045 : 0.052, big = narrow ? 0.082 : 0.086;
     const lines: [string, number, number, number][] = narrow
-      ? [['Created by', 2.35, small, 0xffffff], [first, 1.9, big, 0xffd23f], ['and', 1.16, small, 0xffffff], [second, 0.74, big, 0xffd23f]]
-      : [['Created by', 1.92, small, 0xffffff], [`${first} and ${second}`, 1.4, big, 0xffd23f]];
+      ? [['Created by', 2.85, small, 0xffffff], [CREATOR, 2.42, big, 0xffd23f], ['with help from', 1.7, 0.033, 0xffffff], [HELPER, 1.36, 0.058, 0xffd23f]]
+      : [['Created by', 2.68, small, 0xffffff], [CREATOR, 2.2, 0.105, 0xffd23f], [`with help from ${HELPER}`, 1.34, small, 0xffffff]];
     cubes = []; let n = 0;
     for (const [text, top, size, color] of lines) for (const c of cells(text)) {
       if (n >= MAX) break;
