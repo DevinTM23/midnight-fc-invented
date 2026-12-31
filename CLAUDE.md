@@ -1,4 +1,4 @@
-# Midnight FC
+# Midnight FC: Parallel League
 
 Browser soccer game in TypeScript with Vite and Three.js. The folder and package names still say "pixel-pitch", the first name.
 

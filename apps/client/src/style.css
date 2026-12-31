@@ -49,7 +49,7 @@ body:not([data-screen='play']) #labels { display: none; }
 .screen { display: none; position: fixed; inset: 0; margin: auto; width: min(420px, calc(100vw - 24px)); height: fit-content; max-height: calc(100dvh - 24px); overflow-y: auto; padding: 22px; color: var(--paper); background: var(--ink); border: 3px solid var(--paper); }
 [data-screen='login'] #login, [data-screen='intro'] #intro { display: grid; gap: 12px; }
 .screen p { margin: 0; font-size: 15px; line-height: 1.45; }
-.logo { font-size: 34px; color: var(--gold); text-align: center; text-shadow: 0 4px 0 #a87b12; margin-bottom: 8px; }
+.logo { font-size: 34px; color: var(--gold); text-align: center; text-wrap: balance; text-shadow: 0 4px 0 #a87b12; margin-bottom: 8px; }
 #login label { font-weight: 700; }
 #name { font: inherit; font-size: 18px; width: 100%; min-height: 48px; padding: 8px 12px; color: var(--ink); background: var(--paper); border: 3px solid var(--paper); border-radius: 0; }
 #name:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
@@ -221,7 +221,7 @@ tr.line td { border-bottom: 2px dashed var(--gold); }
   .card { grid-template-columns: 34px 1fr auto auto; } .card .age { display: none; } .card .pot { grid-column: 2; } .card .do { grid-column: 1 / -1; justify-content: stretch; } .card .do button { flex: 1; }
   .purse .rec { display: none; } .head { gap: 8px; }
   .cols { grid-template-columns: 1fr; } .dock { grid-template-columns: repeat(3, 1fr); } #home .dock { gap: 7px; } .dock button { font-size: 14px; } #home-play { grid-column: 1 / -1; order: -1; }
-  .fields { grid-template-columns: 1fr; } .bar h1 { font-size: 20px; } .bar { padding: 10px; font-size: 13px; }
+  .fields { grid-template-columns: 1fr; } .bar h1 { font-size: 16px; padding: 0 10px; text-align: center; text-wrap: balance; } .bar { padding: 10px; font-size: 13px; }
   .panel th:nth-child(4), .panel td:nth-child(4), .panel th:nth-child(5), .panel td:nth-child(5), .panel th:nth-child(6), .panel td:nth-child(6) { display: none; }
 }
 @media (max-width: 480px) {

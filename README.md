@@ -1,4 +1,4 @@
-# Midnight FC
+# Midnight FC: Parallel League
 
 A retro soccer game that runs in the browser. Pick a team, play a season and its cup, open packs, sign players, and celebrate in 3D.
 
