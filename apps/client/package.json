@@ -1,0 +1,1 @@
+{"name":"@pixel-pitch/client","version":"0.0.0","private":true,"type":"module","scripts":{"dev":"vite","build":"vite build"},"dependencies":{"@pixel-pitch/sim":"0.0.0","flag-icons":"^7.9.0","three":"^0.188.0"}}

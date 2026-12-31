@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Midnight FC</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%232a8442' d='M0 0h8v8H0z'/%3E%3Cpath fill='%23fff' d='M2 2h4v4H2z'/%3E%3C/svg%3E">
+</head>
+<body data-screen="splash">
+<canvas id="splash3d" aria-hidden="true"></canvas>
+<canvas id="splash" role="img" aria-label="Created by Sean and Devin"></canvas>
+<button id="splash-skip" class="quiet" type="button">Skip intro</button>
+<canvas id="backdrop" aria-hidden="true"></canvas>
+<canvas id="pitch" aria-label="Soccer pitch"></canvas>
+<canvas id="labels" aria-hidden="true"></canvas>
+<button id="logo" type="button" aria-label="Main menu" title="Main menu"></button>
+<header id="hud">
+<div id="board" hidden>
+<div id="home-side" class="side"><span class="swatch"></span><span class="code"></span></div>
+<strong id="score" role="img"></strong>
+<div id="away" class="side"><span class="code"></span><span class="swatch"></span></div>
+<div class="time"><span id="clock"></span><span id="period"></span></div>
+</div>
+<div id="drills"><label for="drill">Practice</label>
+<select id="drill"><option value="open">Attacks</option><option value="corner">Corners</option><option value="throw">Throw-ins</option><option value="free">Free kicks</option><option value="penalty">Penalties</option></select>
+<span>Goals <b id="tally"></b></span></div>
+<button id="open-settings" type="button" aria-label="Settings"><span class="long">Settings</span><svg class="short" viewBox="0 0 11 11" width="22" height="22" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M4 0h3v2h1v-1h2v2h-1v1h2v3h-2v1h1v2h-2v-1h-1v2h-3v-2h-1v1h-2v-2h1v-1h-2v-3h2v-1h-1v-2h2v1h1zM4 4v3h3v-3z" fill-rule="evenodd"/></svg></button>
+</header>
+<button id="subs" type="button" aria-label="Substitutions" title="Substitutions" hidden>Subs</button>
+<div id="watch" hidden><button id="watch-speed" type="button" class="quiet">Speed 1x</button><button id="watch-skip" type="button" class="quiet">Skip defense</button></div>
+<button id="special" type="button" hidden><b>M</b> <span></span></button>
+<button id="bike" type="button" hidden><b>B</b> Bicycle kick</button>
+<div id="toast" role="status" hidden></div>
+<section id="banner" aria-live="polite"><h1 id="title"></h1><p id="detail"></p><div class="buttons"><button id="replay" class="quiet" type="button" hidden>Watch replay</button><button id="skip" class="quiet" type="button" hidden>Skip defense</button><button id="next" type="button"></button></div></section>
+<section id="login" class="screen" aria-label="Log in"></section>
+<section id="intro" class="screen" aria-label="How to play">
+<div class="top"><span id="intro-count"></span><button id="intro-skip" class="quiet" type="button">Skip lesson</button></div>
+<canvas aria-hidden="true"></canvas>
+<div aria-live="polite"><h1></h1><p id="intro-text"></p></div>
+<div class="actions"><button id="intro-back" class="quiet" type="button">Back</button><button id="intro-next" type="button">Next</button></div>
+</section>
+<main id="home" class="screen page"></main>
+<section id="team" class="screen page" aria-label="Pick your team"></section>
+<section id="club" class="screen" aria-label="My team"></section>
+<section id="squad" class="screen page" aria-label="Squad"></section>
+<section id="players" class="screen page" aria-label="Player cards"></section>
+<section id="club-home" class="screen page" aria-label="Pack club"></section>
+<section id="cheer" aria-label="Goal celebration" hidden></section>
+<section id="replay-view" aria-label="Instant replay" hidden></section>
+<section id="arena" aria-label="Stadium"></section>
+<section id="ripping" aria-label="Pack opening"></section>
+<section id="formation" class="screen page" aria-label="Formation"></section>
+<section id="market" class="screen page" aria-label="Transfers"></section>
+<section id="versus" class="screen page" aria-label="2 players"></section>
+<section id="scout" class="screen page" aria-label="Scouting"></section>
+<section id="tables" class="screen page" aria-label="Tables and results"></section>
+<section id="cup" class="screen page" aria-label="Tournaments"></section>
+<dialog id="settings" aria-labelledby="settings-title">
+<h2 id="settings-title">Settings</h2>
+<div class="row"><label for="set-aim">Aim sensitivity</label><output id="out-aim" for="set-aim"></output>
+<input id="set-aim" type="range" aria-describedby="help-aim"><p id="help-aim">Higher needs a shorter drag for full power.</p></div>
+<div class="row"><label for="set-magnet">Pass magnet size</label><output id="out-magnet" for="set-magnet"></output>
+<input id="set-magnet" type="range" aria-describedby="help-magnet"><p id="help-magnet">How close your aim must land to a teammate to lock on.</p></div>
+<div class="row check"><label for="set-circles">Show magnet circles</label><input id="set-circles" type="checkbox"></div>
+<div class="row"><label for="set-aimSpeed">Game speed while aiming</label><output id="out-aimSpeed" for="set-aimSpeed"></output>
+<input id="set-aimSpeed" type="range" aria-describedby="help-aimSpeed"><p id="help-aimSpeed">Lower gives you more time to aim.</p></div>
+<div class="row"><label for="set-swipe">Swipe sensitivity</label><output id="out-swipe" for="set-swipe"></output>
+<input id="set-swipe" type="range" aria-describedby="help-swipe"><p id="help-swipe">Higher makes dodging react to a shorter swipe.</p></div>
+<div class="row"><label for="set-keeper">Goalkeeper ability</label><output id="out-keeper" for="set-keeper"></output>
+<input id="set-keeper" type="range" aria-describedby="help-keeper"><p id="help-keeper">How good the keeper you shoot against is.</p></div>
+<div class="row"><label for="set-level">Difficulty</label><output id="out-level" for="set-level"></output>
+<input id="set-level" type="range" aria-describedby="help-level"><p id="help-level">How strong opponents are. Applies from the next match.</p></div>
+<div class="row"><label for="set-half">Half length</label><output id="out-half" for="set-half"></output>
+<input id="set-half" type="range" aria-describedby="help-half"><p id="help-half">Playing time in each half of a season match, from the next match.</p></div>
+<div class="row check"><label for="set-cheers">Goal celebrations</label><input id="set-cheers" type="checkbox"></div>
+<div class="row check"><label for="set-replays">Instant replays of goals</label><input id="set-replays" type="checkbox"></div>
+<div class="row check"><label for="set-stadiums">Stadium intros</label><input id="set-stadiums" type="checkbox"></div>
+<div class="row check"><label for="set-names">Names on the pitch</label><input id="set-names" type="checkbox"></div>
+<div class="row check"><label for="set-offside">Offsides</label><input id="set-offside" type="checkbox"></div>
+<p>Magnet, game speed, goalkeeper and offside changes made mid-attack start on the next one.</p>
+<div class="actions"><button id="set-reset" class="quiet" type="button">Reset</button><button id="set-menu" class="quiet" type="button">Home</button><button id="set-done" type="button">Done</button></div>
+</dialog>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

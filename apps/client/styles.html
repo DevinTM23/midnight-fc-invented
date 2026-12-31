@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Midnight FC: pick a style</title>
+<style>
+:root { color-scheme: dark; font-family: ui-monospace, Menlo, Consolas, monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 24px; color: #f6f3e4; background: #0b1030; }
+header { max-width: 1500px; margin: 0 auto 20px; display: flex; gap: 20px; align-items: end; flex-wrap: wrap; }
+h1 { margin: 0 0 6px; font-size: 26px; } header p { margin: 0; line-height: 1.5; max-width: 70ch; } header .ctl { margin-left: auto; display: flex; gap: 8px; }
+main { max-width: 1500px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 20px; }
+figure { margin: 0; border: 3px solid #f6f3e4; background: #10183f; } figure.big { grid-column: 1 / -1; }
+canvas { display: block; width: 100%; aspect-ratio: 16 / 9; } figcaption { padding: 12px 14px; display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; }
+h2 { margin: 0; font-size: 18px; } figcaption p { margin: 0; font-size: 14px; line-height: 1.45; grid-column: 1; }
+button { font: inherit; font-weight: 700; min-height: 44px; padding: 8px 16px; color: #10183f; background: #ffd23f; border: 0; cursor: pointer; } figcaption button { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<header><div><h1>Pick a style</h1><p>The same live attack, drawn six ways. Tell me the letter you like, or mix them: "B's camera with E's outlines".</p></div>
+<div class="ctl"><button id="slow" type="button">Slow motion</button><button id="next" type="button">Next attack</button></div></header>
+<main id="grid"></main>
+<script type="module" src="/src/styles/main.ts"></script>
+</body>
+</html>
